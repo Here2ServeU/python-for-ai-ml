@@ -129,7 +129,7 @@ cat .env.example                 # where your key goes, never in code
 import anthropic
 client = anthropic.Anthropic()
 msg = client.messages.create(
-    model="claude-sonnet-4-5",
+    model="claude-sonnet-4-6",
     max_tokens=300,
     messages=[{"role": "user", "content": prompt}])
 msg.content[0].text    # the reply
@@ -304,7 +304,7 @@ python3 chapter-03-make-it-explain-itself/stage-1-local/explain.py --offline
 ### Commands explained: every command, piece by piece
 
 ```bash
-python3 chapter-03-make-it-explain-itself/stage-1-local/explain.py --model claude-sonnet-4-5 --max-tokens 300 \
+python3 chapter-03-make-it-explain-itself/stage-1-local/explain.py --model claude-sonnet-4-6 --max-tokens 300 \
     --input-rate 3 --output-rate 15
 ```
 

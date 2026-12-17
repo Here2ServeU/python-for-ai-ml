@@ -100,7 +100,7 @@ def main():
     parser.add_argument("--input", default="metrics.json", help="scores from Module 2")
     parser.add_argument("--out", default="summary.md", help="where to save the explanation")
     parser.add_argument("--offline", action="store_true", help="fake reply: no key, no cost")
-    parser.add_argument("--model", default="claude-sonnet-4-5", help="which AI model to use")
+    parser.add_argument("--model", default="claude-sonnet-4-6", help="which AI model to use")
     parser.add_argument("--max-tokens", type=int, default=300, help="longest reply allowed")
     parser.add_argument("--input-rate", type=float, default=3.0, help="$ per million input tokens")
     parser.add_argument("--output-rate", type=float, default=15.0, help="$ per million output tokens")
