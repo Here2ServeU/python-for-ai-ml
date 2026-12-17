@@ -13,9 +13,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "transactions.csv"
-M1 = ROOT / "modules" / "module-1" / "scripts" / "inspect_data.py"
-M2 = ROOT / "modules" / "module-2" / "scripts" / "train.py"
-M3 = ROOT / "modules" / "module-3" / "scripts" / "explain.py"
+M1 = ROOT / "chapter-01-python-that-runs-anywhere" / "stage-1-local" / "inspect_data.py"
+M2 = ROOT / "chapter-02-a-model-you-can-trust" / "stage-1-local" / "train.py"
+M3 = ROOT / "chapter-03-make-it-explain-itself" / "stage-1-local" / "explain.py"
 
 
 def run(*args, cwd):

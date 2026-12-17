@@ -21,5 +21,15 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-      - name: Every number the slides promise
+      - name: Stage 2 · every number the slides promise (all chapters)
         run: python -m unittest discover -s tests -v
+      - name: The whole course in order, and the old paths from the videos
+        shell: bash
+        run: |
+          set -e
+          python chapter-01-python-that-runs-anywhere/stage-1-local/inspect_data.py
+          python chapter-02-a-model-you-can-trust/stage-1-local/train.py
+          python chapter-03-make-it-explain-itself/stage-1-local/explain.py --offline
+          python modules/module-1/scripts/inspect_data.py
+          python modules/module-2/scripts/train.py
+          python modules/module-3/scripts/explain.py --offline

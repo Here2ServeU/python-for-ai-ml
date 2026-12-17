@@ -1,4 +1,6 @@
-# Module 1 · Python That Runs Anywhere
+# Chapter 01 · Python That Runs Anywhere
+
+**Labels:** Runs free on your laptop · Called **Module 1** in the videos and slides
 
 **Module 1 of 3 · The environment problem** · about 55 minutes · 5 sections + practice
 
@@ -8,6 +10,27 @@
 **Big idea:** make it run anywhere; then make it right.
 
 📊 Slides: Google Drive › *Module 01 - Python That Runs Anywhere* (`PyAIML_Module_1_Presenter.pptx` / `PyAIML_Module_1_Student.pptx`)
+
+
+## The two stages of this chapter
+
+| Stage | Question | Where | Cost | Shortcut (Mac, Linux, WSL) |
+|---|---|---|---|---|
+| **1. Do the lab** | Does my script run and save `summary.json`? | Your laptop | Free | `make local` |
+| **2. Check it** | Does every number match what the slides promise? | Your laptop | Free | `make check` |
+
+Run every command from the **repo root** (the `python-for-ai-ml` folder), inside your `.venv` box.
+**`make` is the shortcut, not the lesson:** type the commands below by hand first. On Windows
+PowerShell there is no `make`; use the `py` commands this page shows. Stage 2 by hand:
+
+```bash
+python3 -m unittest discover -s tests -k test_0 -k test_1      # Windows: py -m unittest discover -s tests -k test_0 -k test_1
+```
+
+Stages 3 and 4 (ship to a real cloud, harden it) start in *Zero to AI/ML Systems Engineering*, Chapter 07.
+
+> **Watching the videos?** They show `python3 modules/module-1/scripts/inspect_data.py`. That still works:
+> it runs this chapter's `stage-1-local/inspect_data.py`.
 
 ---
 
@@ -340,7 +363,7 @@ Look before you run anything:
 | You'll see | What it is |
 |---|---|
 | `data/` | `transactions.csv` + `make_data.py` |
-| `modules/` | one `scripts/` folder per module |
+| `chapter-01-…`, `chapter-02-…`, `chapter-03-…` | one folder per chapter: the lesson (`README.md`) and its script (`stage-1-local/`) |
 | `requirements.txt` | the list of tools + versions |
 
 > **Stuck?** `git: command not found` → Git isn't installed. `destination path already exists` → you already cloned it; just `cd python-for-ai-ml`.
@@ -376,7 +399,7 @@ One command installs the exact tools and versions this course uses. That's why w
 ### Step 4 of 6 · Run the inspector script
 
 ```bash
-python3 modules/module-1/scripts/inspect_data.py
+python3 chapter-01-python-that-runs-anywhere/stage-1-local/inspect_data.py
 ```
 
 **You should see exactly these numbers.** Everyone has the same data file, so everyone gets the same answers.
@@ -401,7 +424,7 @@ saved -> summary.json
 ### Step 5 of 6 · Break it on purpose
 
 ```bash
-python3 modules/module-1/scripts/inspect_data.py --input data/missing.csv
+python3 chapter-01-python-that-runs-anywhere/stage-1-local/inspect_data.py --input data/missing.csv
 ```
 
 That file doesn't exist, on purpose. Instead of a wall of red error text, you get one sentence that says what to check:
@@ -410,7 +433,7 @@ That file doesn't exist, on purpose. Instead of a wall of red error text, you ge
 error: data/missing.csv not found. Are you in the repo root?
 ```
 
-Open [`scripts/inspect_data.py`](scripts/inspect_data.py) and find the `try` / `except`. That's the pattern from Section 04, in real code.
+Open [`stage-1-local/inspect_data.py`](stage-1-local/inspect_data.py) and find the `try` / `except`. That's the pattern from Section 04, in real code.
 
 ### Step 6 of 6 · Read what the numbers are telling you
 
@@ -427,7 +450,7 @@ When something is rare, **"accuracy" can fool you:** a useless model scores 97%.
 ### Commands explained: every command, piece by piece
 
 ```bash
-python3 modules/module-1/scripts/inspect_data.py --input data/transactions.csv --out summary.json
+python3 chapter-01-python-that-runs-anywhere/stage-1-local/inspect_data.py --input data/transactions.csv --out summary.json
 ```
 
 | Piece | Meaning |
@@ -435,13 +458,13 @@ python3 modules/module-1/scripts/inspect_data.py --input data/transactions.csv -
 | `$` / `>` | The prompt sign. `$` on Mac, `>` on Windows. Don't type it. |
 | `# comment` | A note for you. The computer ignores everything after `#`. |
 | `python3` / `py` | Start Python. Mac and Linux use `python3`; Windows uses `py`. |
-| `modules/.../inspect_data.py` | The file to run, written as its folder address. |
+| `chapter-01-…/stage-1-local/inspect_data.py` | The file to run, written as its folder address. |
 | `--input data/transactions.csv` | Which file to inspect. This is the default, so it's optional. |
 | `--out summary.json` | Where to save the summary. Also optional. |
 | `A \| B` | Pipe: send what A prints into B. |
 | `A && B` | Run B only if A succeeded. |
 
-**Windows · PowerShell:** `py modules\module-1\scripts\inspect_data.py --input data\transactions.csv`
+**Windows · PowerShell:** `py chapter-01-python-that-runs-anywhere\stage-1-local\inspect_data.py --input data\transactions.csv`
 
 **You should see:** the same six lines as step 4. The `--options` only change which files it uses.
 
@@ -485,7 +508,7 @@ Look at your `summary.json` and ask one question:
 
 The answer is 97.3%, and most people would trust it. Module 2 shows a score that can't be fooled by a model that never says yes.
 
-**Next · Module 2 of 3: Data to a model.** Load the same data with pandas, clean it, and teach the computer to spot fraud. Then test it fairly. Keep your `summary.json`; we start right there. → [Module 2](../module-2/README.md)
+**Next · Module 2 of 3: Data to a model.** Load the same data with pandas, clean it, and teach the computer to spot fraud. Then test it fairly. Keep your `summary.json`; we start right there. → [Module 2](../chapter-02-a-model-you-can-trust/README.md)
 
 ---
 
