@@ -61,6 +61,16 @@ commands first, and Windows PowerShell users use those.
 This is a foundations course. Stages 3 and 4 (ship to a real cloud, then harden it) begin in
 *Zero to AI/ML Systems Engineering*, Chapter 07.
 
+## Prerequisites
+
+No IT experience needed. Watch the setup video for your computer first. It installs
+everything this course needs:
+
+| Your computer | Video | Length |
+|---|---|---|
+| Mac | [How to Install Git, Python and Visual Studio Code on Mac](https://www.youtube.com/watch?v=8ZIiXg4XOY0) | about 16 min |
+| Windows | [How to Install Git, Python and Visual Studio Code on Windows](https://www.youtube.com/watch?v=f091sbQSv7I) | about 28 min |
+
 ## Start here: set up once (about 10 minutes)
 
 New to the terminal? The full walk-through is in [START-HERE.md](START-HERE.md).
