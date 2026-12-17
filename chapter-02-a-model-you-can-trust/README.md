@@ -9,7 +9,7 @@
 **Today's phrase:** *Don't trust the Desert Forecaster.*
 **Big idea:** accuracy is easy; honesty is hard.
 
-📊 Slides: Google Drive › *Module 02 - A Model You Can Trust* (`PyAIML_Module_2_Presenter.pptx` / `PyAIML_Module_2_Student.pptx`)
+📊 Slides: Google Drive › *Module 02 - A Model You Can Trust* (`PyAIML_Module_2_Student.pptx`)
 
 
 ## The two stages of this chapter
