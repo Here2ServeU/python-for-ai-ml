@@ -1,4 +1,6 @@
-# Module 3 · Make It Explain Itself
+# Chapter 03 · Make It Explain Itself
+
+**Labels:** Runs free on your laptop · Optional: a paid API call (the free `--offline` mode does the same lesson) · Called **Module 3** in the videos and slides
 
 **Module 3 of 3 · LLMs are APIs** · about 60 minutes · practice + capstone
 
@@ -8,6 +10,27 @@
 **Big idea:** every call has a price; write it down.
 
 📊 Slides: Google Drive › *Module 03 - Make It Explain Itself* (`PyAIML_Module_3_Presenter.pptx` / `PyAIML_Module_3_Student.pptx`)
+
+
+## The two stages of this chapter
+
+| Stage | Question | Where | Cost | Shortcut (Mac, Linux, WSL) |
+|---|---|---|---|---|
+| **1. Do the lab** | Does my script run and save `summary.md`? | Your laptop | Free with `--offline` (a real call costs about $0.0014) | `make local` |
+| **2. Check it** | Does every number match what the slides promise? | Your laptop | Free | `make check` |
+
+Run every command from the **repo root** (the `python-for-ai-ml` folder), inside your `.venv` box.
+**`make` is the shortcut, not the lesson:** type the commands below by hand first. On Windows
+PowerShell there is no `make`; use the `py` commands this page shows. Stage 2 by hand:
+
+```bash
+python3 -m unittest discover -s tests -k test_3      # Windows: py -m unittest discover -s tests -k test_3
+```
+
+Stages 3 and 4 (ship to a real cloud, harden it) start in *Zero to AI/ML Systems Engineering*, Chapter 07.
+
+> **Watching the videos?** They show `python3 modules/module-3/scripts/explain.py`. That still works:
+> it runs this chapter's `stage-1-local/explain.py`.
 
 ---
 
@@ -82,7 +105,7 @@ If the import line prints nothing, it worked. For real calls (optional): [consol
 
 ```bash
 git pull                         # run inside python-for-ai-ml
-ls modules/module-3/scripts      # explain.py   (Windows: dir)
+ls chapter-03-make-it-explain-itself/stage-1-local      # explain.py   (Windows: dir)
 cat .env.example                 # where your key goes, never in code
 ```
 
@@ -90,11 +113,11 @@ cat .env.example                 # where your key goes, never in code
 |---|---|---|
 | M1 | `inspect_data.py` | `summary.json` |
 | M2 | `train.py` | `metrics.json` |
-| M3 | [`explain.py`](scripts/explain.py) | `summary.md` |
+| M3 | [`explain.py`](stage-1-local/explain.py) | `summary.md` |
 
 `.gitignore` already keeps `.env` and your key out of Git.
 
-> No `metrics.json`? Run Module 2 first: `python3 modules/module-2/scripts/train.py`.
+> No `metrics.json`? Run Module 2 first: `python3 chapter-02-a-model-you-can-trust/stage-1-local/train.py`.
 
 ---
 
@@ -189,13 +212,13 @@ sys.exit("error: gave up after retries")
 
 **A retry loop without a limit is a spending loop without a limit.**
 
-> In the real [`explain.py`](scripts/explain.py), the third failure stops right away instead of sleeping again, so the actual waits are 2s, then 4s, then stop.
+> In the real [`explain.py`](stage-1-local/explain.py), the third failure stops right away instead of sleeping again, so the actual waits are 2s, then 4s, then stop.
 
 ---
 
 ## 05 · Build It: Explain Your Model
 
-**Offline first, then for real.** [`scripts/explain.py`](scripts/explain.py) reads Module 2's scores, writes a message to the AI, and prints the reply with its tokens and cost. `--offline` fakes the reply so every step is free.
+**Offline first, then for real.** [`stage-1-local/explain.py`](stage-1-local/explain.py) reads Module 2's scores, writes a message to the AI, and prints the reply with its tokens and cost. `--offline` fakes the reply so every step is free.
 
 - Input: `metrics.json` from Module 2's `train.py`
 - Output: `summary.md`, a plain-English explanation
@@ -205,7 +228,7 @@ sys.exit("error: gave up after retries")
 ### Step 1 of 5 · Run it offline: no key, no cost
 
 ```bash
-python3 modules/module-3/scripts/explain.py --offline
+python3 chapter-03-make-it-explain-itself/stage-1-local/explain.py --offline
 ```
 
 ```
@@ -220,7 +243,7 @@ saved -> summary.md
 ### Step 2 of 5 · Read the prompt you're paying for
 
 ```bash
-grep -n "PROMPT" -A 6 modules/module-3/scripts/explain.py
+grep -n "PROMPT" -A 6 chapter-03-make-it-explain-itself/stage-1-local/explain.py
 ```
 
 ```python
@@ -237,7 +260,7 @@ The prompt is plain English with your scores filled in. It says **who it's for**
 
 ```bash
 export ANTHROPIC_API_KEY=your-key-here      # Windows: $env:ANTHROPIC_API_KEY="..."
-python3 modules/module-3/scripts/explain.py
+python3 chapter-03-make-it-explain-itself/stage-1-local/explain.py
 ```
 
 Same script, without `--offline`. Now a real AI writes the reply, and the usage line shows real counts:
@@ -253,7 +276,7 @@ usage: input_tokens=1xx output_tokens=1xx · cost $0.00xxx
 ### Step 4 of 5 · Price it with your model's real rates
 
 ```bash
-python3 modules/module-3/scripts/explain.py --offline --input-rate 1.00 --output-rate 5.00
+python3 chapter-03-make-it-explain-itself/stage-1-local/explain.py --offline --input-rate 1.00 --output-rate 5.00
 ```
 
 ```
@@ -265,9 +288,9 @@ Prices are dollars per million tokens. Find your model's prices on the provider'
 ### Step 5 of 5 · Run the whole pipeline, end to end
 
 ```bash
-python3 modules/module-1/scripts/inspect_data.py && \
-python3 modules/module-2/scripts/train.py && \
-python3 modules/module-3/scripts/explain.py --offline
+python3 chapter-01-python-that-runs-anywhere/stage-1-local/inspect_data.py && \
+python3 chapter-02-a-model-you-can-trust/stage-1-local/train.py && \
+python3 chapter-03-make-it-explain-itself/stage-1-local/explain.py --offline
 ```
 
 | M1 | M2 | M3 | = |
@@ -281,7 +304,7 @@ python3 modules/module-3/scripts/explain.py --offline
 ### Commands explained: every command, piece by piece
 
 ```bash
-python3 modules/module-3/scripts/explain.py --model claude-sonnet-4-5 --max-tokens 300 \
+python3 chapter-03-make-it-explain-itself/stage-1-local/explain.py --model claude-sonnet-4-5 --max-tokens 300 \
     --input-rate 3 --output-rate 15
 ```
 
@@ -295,7 +318,7 @@ python3 modules/module-3/scripts/explain.py --model claude-sonnet-4-5 --max-toke
 | `export NAME=value` | Save a hidden setting for this terminal window. |
 | `A && \` | Run the next line only if this one worked. `\` means "continued". |
 
-**Windows · PowerShell:** `py modules\module-3\scripts\explain.py --offline`
+**Windows · PowerShell:** `py chapter-03-make-it-explain-itself\stage-1-local\explain.py --offline`
 
 **You should see:** a summary, a usage line with both token counts, and a cost. Write the cost down every time.
 

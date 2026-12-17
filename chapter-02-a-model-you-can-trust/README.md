@@ -1,4 +1,6 @@
-# Module 2 · A Model You Can Trust
+# Chapter 02 · A Model You Can Trust
+
+**Labels:** Runs free on your laptop · Called **Module 2** in the videos and slides
 
 **Module 2 of 3 · Data to model** · about 60 minutes · 5 sections + practice
 
@@ -8,6 +10,27 @@
 **Big idea:** accuracy is easy; honesty is hard.
 
 📊 Slides: Google Drive › *Module 02 - A Model You Can Trust* (`PyAIML_Module_2_Presenter.pptx` / `PyAIML_Module_2_Student.pptx`)
+
+
+## The two stages of this chapter
+
+| Stage | Question | Where | Cost | Shortcut (Mac, Linux, WSL) |
+|---|---|---|---|---|
+| **1. Do the lab** | Does my script run and save `metrics.json`? | Your laptop | Free | `make local` |
+| **2. Check it** | Does every number match what the slides promise? | Your laptop | Free | `make check` |
+
+Run every command from the **repo root** (the `python-for-ai-ml` folder), inside your `.venv` box.
+**`make` is the shortcut, not the lesson:** type the commands below by hand first. On Windows
+PowerShell there is no `make`; use the `py` commands this page shows. Stage 2 by hand:
+
+```bash
+python3 -m unittest discover -s tests -k test_2      # Windows: py -m unittest discover -s tests -k test_2
+```
+
+Stages 3 and 4 (ship to a real cloud, harden it) start in *Zero to AI/ML Systems Engineering*, Chapter 07.
+
+> **Watching the videos?** They show `python3 modules/module-2/scripts/train.py`. That still works:
+> it runs this chapter's `stage-1-local/train.py`.
 
 ---
 
@@ -78,7 +101,7 @@ You already have the course files and your box (`.venv`) from Module 1. Step bac
 
 If the last line prints nothing at all, it worked. **In Python, silence is success.**
 
-> **Stuck?** `No module named pandas` or `sklearn` → you're outside the box. Activate again, then `pip install -r requirements.txt`. New here? Do [Module 1](../module-1/README.md), steps 1-3 first.
+> **Stuck?** `No module named pandas` or `sklearn` → you're outside the box. Activate again, then `pip install -r requirements.txt`. New here? Do [Module 1](../chapter-01-python-that-runs-anywhere/README.md), steps 1-3 first.
 
 ### Get the latest course files
 
@@ -88,7 +111,7 @@ git pull          # inside python-for-ai-ml. New here? Module 1, step 1 clones i
 
 | Today's script | Reads | Saves |
 |---|---|---|
-| [`scripts/train.py`](scripts/train.py): load, clean, split, train, score | `data/transactions.csv` (5,000 rows, same as Module 1) | `metrics.json`: the scoreboard, used in Module 3 |
+| [`stage-1-local/train.py`](stage-1-local/train.py): load, clean, split, train, score | `data/transactions.csv` (5,000 rows, same as Module 1) | `metrics.json`: the scoreboard, used in Module 3 |
 
 > `not a git repository` means you're in the wrong folder: `cd python-for-ai-ml` first.
 
@@ -199,7 +222,7 @@ f1_score(y_test, pred)
 
 ## 05 · Build It: Train a Fraud Model
 
-**One script, the whole pattern.** [`scripts/train.py`](scripts/train.py) does everything from this module in about 40 lines: load, clean, split, train two models, compare them with a do-nothing model, and save the scores.
+**One script, the whole pattern.** [`stage-1-local/train.py`](stage-1-local/train.py) does everything from this module in about 40 lines: load, clean, split, train two models, compare them with a do-nothing model, and save the scores.
 
 - Same dataset as Module 1: `data/transactions.csv`, 5,000 rows
 - Saves `metrics.json`: the scores, used in Module 3
@@ -229,7 +252,7 @@ Look first: electronics (4.6%) and online (3.2%) have the most fraud. A good mod
 ### Step 2 of 5 · Train both models
 
 ```bash
-python3 modules/module-2/scripts/train.py
+python3 chapter-02-a-model-you-can-trust/stage-1-local/train.py
 ```
 
 **You should see exactly these numbers:** 83 blank rows removed, 80% to learn, 20% for the quiz, and the forest wins on F1.
@@ -248,7 +271,7 @@ saved -> metrics.json
 ### Step 3 of 5 · Find the three verbs in the code
 
 ```bash
-grep -n "fit\|predict\|f1_score" modules/module-2/scripts/train.py      # Windows: VS Code search (Ctrl+F)
+grep -n "fit\|predict\|f1_score" chapter-02-a-model-you-can-trust/stage-1-local/train.py      # Windows: VS Code search (Ctrl+F)
 ```
 
 A loop runs both models, and each one does the same three steps:
@@ -288,7 +311,7 @@ python3 -c "import json; print(json.load(open('metrics.json'))['models']['random
 ### Commands explained: every command, piece by piece
 
 ```bash
-python3 modules/module-2/scripts/train.py --input data/transactions.csv --out metrics.json
+python3 chapter-02-a-model-you-can-trust/stage-1-local/train.py --input data/transactions.csv --out metrics.json
 python3 -c "import pandas as pd; print(pd.__version__)"
 ```
 
@@ -301,7 +324,7 @@ python3 -c "import pandas as pd; print(pd.__version__)"
 | `metrics.json` | The scoreboard. Module 3 sends it to an AI. |
 | `cat` / `type` | Print a file. `cat` on Mac and Linux, `type` on Windows. |
 
-**Windows · PowerShell:** `py modules\module-2\scripts\train.py`
+**Windows · PowerShell:** `py chapter-02-a-model-you-can-trust\stage-1-local\train.py`
 
 **You should see:** the scoreboard from step 2, and pandas `3.0.5` from the second line.
 
@@ -340,7 +363,7 @@ Look at your scoreboard and ask one question:
 
 Most people can't, and that's where projects get stuck. In Module 3, an AI writes that plain-English summary for you, and you track what it costs.
 
-**Next · Module 3 of 3: Make it explain itself.** Ask an AI (like Claude) to explain your results, from Python, and know exactly what each request costs. Keep your `metrics.json`. → [Module 3](../module-3/README.md)
+**Next · Module 3 of 3: Make it explain itself.** Ask an AI (like Claude) to explain your results, from Python, and know exactly what each request costs. Keep your `metrics.json`. → [Module 3](../chapter-03-make-it-explain-itself/README.md)
 
 ---
 
