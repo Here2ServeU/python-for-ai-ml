@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-17 · Current model
+
+- Chapter 03's `explain.py` and README now use `claude-sonnet-4-6`. The old default,
+  `claude-sonnet-4-5`, has been retired, so real (non-`--offline`) calls with it fail.
+  Prices are unchanged ($3 in / $15 out per million tokens), so every number in the course still holds.
+
+Already cloned the course? Run `git pull` in your `python-for-ai-ml` folder.
+
 ## 2026-12-17 · Course structure
 
 The course now uses the same layout as the T2S signature tracks
