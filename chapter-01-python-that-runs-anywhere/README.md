@@ -9,7 +9,7 @@
 **Today's phrase:** *Box it. Pin it. Rebuild it.*
 **Big idea:** make it run anywhere; then make it right.
 
-📊 Slides: Google Drive › *Module 01 - Python That Runs Anywhere* (`PyAIML_Module_1_Presenter.pptx` / `PyAIML_Module_1_Student.pptx`)
+📊 Slides: Google Drive › *Module 01 - Python That Runs Anywhere* (`PyAIML_Module_1_Student.pptx`)
 
 
 ## The two stages of this chapter

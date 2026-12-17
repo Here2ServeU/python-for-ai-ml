@@ -9,7 +9,7 @@
 **Today's phrase:** *Check the meter.*
 **Big idea:** every call has a price; write it down.
 
-📊 Slides: Google Drive › *Module 03 - Make It Explain Itself* (`PyAIML_Module_3_Presenter.pptx` / `PyAIML_Module_3_Student.pptx`)
+📊 Slides: Google Drive › *Module 03 - Make It Explain Itself* (`PyAIML_Module_3_Student.pptx`)
 
 
 ## The two stages of this chapter
