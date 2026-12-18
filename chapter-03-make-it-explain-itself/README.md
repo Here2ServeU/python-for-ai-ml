@@ -2,7 +2,7 @@
 
 **Labels:** Runs free on your laptop · Optional: a paid API call (the free `--offline` mode does the same lesson) · Called **Module 3** in the videos and slides
 
-**Module 3 of 3 · LLMs are APIs** · about 60 minutes · practice + capstone
+**Chapter 03 of 3 · LLMs are APIs** · about 60 minutes · practice + capstone
 
 > Asking an AI is a request with a key, a message and a price. Write it down.
 
@@ -26,11 +26,6 @@ PowerShell there is no `make`; use the `py` commands this page shows. Stage 2 by
 ```bash
 python3 -m unittest discover -s tests -k test_3      # Windows: py -m unittest discover -s tests -k test_3
 ```
-
-Stages 3 and 4 (ship to a real cloud, harden it) start in *Zero to AI/ML Systems Engineering*, Chapter 07.
-
-> **Watching the videos?** They show `python3 modules/module-3/scripts/explain.py`. That still works:
-> it runs this chapter's `stage-1-local/explain.py`.
 
 ---
 
@@ -72,7 +67,7 @@ A taxi meter ticks for every mile. An AI meter ticks for every **token**: the wo
 |---|---|
 | **Token** | A small piece of a word, about 4 letters. AI reads, writes and charges by tokens. |
 | **Prompt** | The message you send to the AI. Clear prompts get better answers. |
-| **Offline mode** | A practice mode in our script: a fake reply, no key, no cost. **You can do this whole module for free.** |
+| **Offline mode** | A practice mode in our script: a fake reply, no key, no cost. **You can do this whole chapter for free.** |
 
 ## Sections at a glance
 
@@ -90,7 +85,7 @@ A taxi meter ticks for every mile. An AI meter ticks for every **token**: the wo
 
 Same files, same box. The `anthropic` package (to talk to Claude) is already installed by `requirements.txt`. A key is optional: offline mode is free.
 
-**What Module 3 needs:** `metrics.json` (from Module 2's `train.py`) · the `anthropic` package · an API key (optional).
+**What Chapter 03 needs:** `metrics.json` (from Chapter 02's `train.py`) · the `anthropic` package · an API key (optional).
 
 | macOS · Terminal | Windows · PowerShell |
 |---|---|
@@ -109,7 +104,7 @@ ls chapter-03-make-it-explain-itself/stage-1-local      # explain.py   (Windows:
 cat .env.example                 # where your key goes, never in code
 ```
 
-| Module | Script | Saves |
+| Chapter | Script | Saves |
 |---|---|---|
 | M1 | `inspect_data.py` | `summary.json` |
 | M2 | `train.py` | `metrics.json` |
@@ -117,7 +112,7 @@ cat .env.example                 # where your key goes, never in code
 
 `.gitignore` already keeps `.env` and your key out of Git.
 
-> No `metrics.json`? Run Module 2 first: `python3 chapter-02-a-model-you-can-trust/stage-1-local/train.py`.
+> No `metrics.json`? Run Chapter 02 first: `python3 chapter-02-a-model-you-can-trust/stage-1-local/train.py`.
 
 ---
 
@@ -207,7 +202,7 @@ sys.exit("error: gave up after retries")
 |---|---|
 | **Retry only short-term problems** | Busy servers and dropped internet. A wrong key won't fix itself, so don't retry it. |
 | **Wait longer each time** | Wait 2, then 4, then 8 seconds. Rushing a busy server makes it worse. |
-| **Stop at a limit** | Three tries, then fail loudly. Module 1's rule again. |
+| **Stop at a limit** | Three tries, then fail loudly. Chapter 01's rule again. |
 | **retry = bill** | Every retry that reaches the model is charged again. |
 
 **A retry loop without a limit is a spending loop without a limit.**
@@ -218,9 +213,9 @@ sys.exit("error: gave up after retries")
 
 ## 05 · Build It: Explain Your Model
 
-**Offline first, then for real.** [`stage-1-local/explain.py`](stage-1-local/explain.py) reads Module 2's scores, writes a message to the AI, and prints the reply with its tokens and cost. `--offline` fakes the reply so every step is free.
+**Offline first, then for real.** [`stage-1-local/explain.py`](stage-1-local/explain.py) reads Chapter 02's scores, writes a message to the AI, and prints the reply with its tokens and cost. `--offline` fakes the reply so every step is free.
 
-- Input: `metrics.json` from Module 2's `train.py`
+- Input: `metrics.json` from Chapter 02's `train.py`
 - Output: `summary.md`, a plain-English explanation
 
 > No key yet? Use `--offline` for every step and skip step 3.
@@ -254,7 +249,7 @@ In 4 short sentences: which model to trust, why accuracy is misleading here,
 and one next step. No jargon."""
 ```
 
-The prompt is plain English with your scores filled in. It says **who it's for**, **the data**, **how long**, and **what to skip**. (It asks why accuracy is misleading: that's the Desert Forecaster from Module 2.)
+The prompt is plain English with your scores filled in. It says **who it's for**, **the data**, **how long**, and **what to skip**. (It asks why accuracy is misleading: that's the Desert Forecaster from Chapter 02.)
 
 ### Step 3 of 5 · Set your key, then make a real call (optional)
 
@@ -398,7 +393,7 @@ Everyone: do **01**, **06** and **08**.
 | 07 | **Break the key** | Set a wrong key. Read the error. Is it retried? Should it be? |
 | 08 | **Answer the question** | Cost per month at 10,000 calls a day, for your model. |
 
-## Appendix B · Glossary: every term from Module 3
+## Appendix B · Glossary: every term from Chapter 03
 
 | Term | Meaning |
 |---|---|

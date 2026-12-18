@@ -23,9 +23,3 @@ a summary anyone can read comes out. Each chapter adds **one station**. Every st
 | 01 | The box | A project anyone can rebuild, and a first look at the data | Virtual environment (`venv`), pinned `requirements.txt`, CSV, JSON | `summary.json`: 5,000 rows, 83 missing, 2.74% fraud |
 | 02 | The honest scoreboard | Teach the computer to spot fraud, then test it fairly | pandas, train/test split, `fit` / `predict`, accuracy vs F1 | `metrics.json`: F1 beats the do-nothing model |
 | 03 | The meter | Ask an AI to explain the results, and write down what it cost | LLM API, keys in environment variables, input/output tokens, cost | `summary.md` with tokens and cost |
-
-## Where this course leads
-
-- **Linux for AI/ML Systems** is the house these programs run in.
-- **Zero to AI/ML Systems Engineering** turns the same fraud check into a whole platform, and adds
-  Stages 3 and 4: ship to a real cloud, then harden it.

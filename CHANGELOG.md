@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-18 · Three chapters only
+
+- Removed the `modules/` folder. The course is now just the three chapters; run each
+  script from its chapter folder, for example
+  `python3 chapter-01-python-that-runs-anywhere/stage-1-local/inspect_data.py`.
+- The READMEs now say "Chapter" everywhere (the videos and slides still say "Module 1, 2, 3").
+- CI runs only the chapter scripts.
+
+Already cloned the course? Run `git pull` in your `python-for-ai-ml` folder.
+
 ## 2026-12-17 · Current model
 
 - Chapter 03's `explain.py` and README now use `claude-sonnet-4-6`. The old default,

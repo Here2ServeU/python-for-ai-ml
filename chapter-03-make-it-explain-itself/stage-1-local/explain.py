@@ -1,6 +1,6 @@
-"""Module 3: ask an AI to explain Module 2's scores, and check the meter.
+"""Chapter 03: ask an AI to explain Chapter 02's scores, and check the meter.
 
-Reads metrics.json (from Module 2), sends a short prompt to Claude, prints the
+Reads metrics.json (from Chapter 02), sends a short prompt to Claude, prints the
 reply plus its token usage and cost, and saves the reply to summary.md.
 
 Run from the repo root:
@@ -42,7 +42,7 @@ def load_metrics(path):
         with open(path) as f:
             return json.load(f)
     except FileNotFoundError:
-        sys.exit(f"error: {path} not found. Run Module 2 first:"
+        sys.exit(f"error: {path} not found. Run Chapter 02 first:"
                  " python3 chapter-02-a-model-you-can-trust/stage-1-local/train.py")
 
 
@@ -97,7 +97,7 @@ def offline_reply(prompt, max_tokens):
 
 def main():
     parser = argparse.ArgumentParser(description="Explain the model scores in plain English.")
-    parser.add_argument("--input", default="metrics.json", help="scores from Module 2")
+    parser.add_argument("--input", default="metrics.json", help="scores from Chapter 02")
     parser.add_argument("--out", default="summary.md", help="where to save the explanation")
     parser.add_argument("--offline", action="store_true", help="fake reply: no key, no cost")
     parser.add_argument("--model", default="claude-sonnet-4-6", help="which AI model to use")

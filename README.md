@@ -58,9 +58,6 @@ On Mac, Linux and WSL, the same `make` shortcuts work everywhere: `make local`, 
 **`make` is the shortcut, not the lesson.** Each README shows the plain `python3` / `py`
 commands first, and Windows PowerShell users use those.
 
-This is a foundations course. Stages 3 and 4 (ship to a real cloud, then harden it) begin in
-*Zero to AI/ML Systems Engineering*, Chapter 07.
-
 ## Prerequisites
 
 No IT experience needed. Watch the setup video for your computer first. It installs
@@ -160,17 +157,6 @@ saved -> summary.md
 | Numbers differ slightly from the slides | Reinstall inside the box: `pip install -r requirements.txt`. |
 | `transactions.csv` got changed or deleted | Rebuild it: `python3 data/make_data.py`. |
 
-## When something goes wrong
-
-| You see | Fix |
-|---|---|
-| `ModuleNotFoundError: No module named 'pandas'` | You're outside the box. Activate `.venv`, then `pip install -r requirements.txt`. |
-| `error: data/transactions.csv not found. Are you in the repo root?` | `cd` into the `python-for-ai-ml` folder (`pwd` must end in `python-for-ai-ml`). |
-| `error: metrics.json not found` | Run Chapter 02 first: `python3 chapter-02-a-model-you-can-trust/stage-1-local/train.py`. |
-| `error: ANTHROPIC_API_KEY is not set` | Use `--offline`, or set your key (see Chapter 03). |
-| Numbers differ slightly from the slides | Reinstall inside the box: `pip install -r requirements.txt`. |
-| `transactions.csv` got changed or deleted | Rebuild it: `python3 data/make_data.py`. |
-
 ## Check everything works (Stage 2, all chapters)
 
 ```bash
@@ -209,7 +195,6 @@ python-for-ai-ml/
 ├── chapter-03-make-it-explain-itself/   # same layout · explain.py
 ├── tests/test_course.py      # Stage 2: checks every number the slides promise
 ├── docs/CHAPTER_TEMPLATE.md  # the layout every chapter follows
-├── modules/                  # old paths from the videos; they run the chapter scripts
 ├── requirements.txt          # the recipe card: every tool + exact version
 ├── .env.example              # where your API key goes (never in code)
 └── .gitignore                # keeps .venv, outputs and secrets out of Git

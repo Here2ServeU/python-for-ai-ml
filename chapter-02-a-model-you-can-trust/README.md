@@ -2,7 +2,7 @@
 
 **Labels:** Runs free on your laptop · Called **Module 2** in the videos and slides
 
-**Module 2 of 3 · Data to model** · about 60 minutes · 5 sections + practice
+**Chapter 02 of 3 · Data to model** · about 60 minutes · 5 sections + practice
 
 > A model learns from examples. Trust comes from how you test it.
 
@@ -26,11 +26,6 @@ PowerShell there is no `make`; use the `py` commands this page shows. Stage 2 by
 ```bash
 python3 -m unittest discover -s tests -k test_2      # Windows: py -m unittest discover -s tests -k test_2
 ```
-
-Stages 3 and 4 (ship to a real cloud, harden it) start in *Zero to AI/ML Systems Engineering*, Chapter 07.
-
-> **Watching the videos?** They show `python3 modules/module-2/scripts/train.py`. That still works:
-> it runs this chapter's `stage-1-local/train.py`.
 
 ---
 
@@ -88,9 +83,9 @@ A forecaster in the desert who says "no rain" every day is right almost every da
 
 ## Before you start: back into your environment
 
-You already have the course files and your box (`.venv`) from Module 1. Step back inside and check the two tools load.
+You already have the course files and your box (`.venv`) from Chapter 01. Step back inside and check the two tools load.
 
-**What Module 2 needs:** your Module 1 venv with requirements installed · pandas (tables) · scikit-learn (ready-made models).
+**What Chapter 02 needs:** your Chapter 01 venv with requirements installed · pandas (tables) · scikit-learn (ready-made models).
 
 | macOS · Terminal | Windows · PowerShell |
 |---|---|
@@ -101,17 +96,17 @@ You already have the course files and your box (`.venv`) from Module 1. Step bac
 
 If the last line prints nothing at all, it worked. **In Python, silence is success.**
 
-> **Stuck?** `No module named pandas` or `sklearn` → you're outside the box. Activate again, then `pip install -r requirements.txt`. New here? Do [Module 1](../chapter-01-python-that-runs-anywhere/README.md), steps 1-3 first.
+> **Stuck?** `No module named pandas` or `sklearn` → you're outside the box. Activate again, then `pip install -r requirements.txt`. New here? Do [Chapter 01](../chapter-01-python-that-runs-anywhere/README.md), steps 1-3 first.
 
 ### Get the latest course files
 
 ```bash
-git pull          # inside python-for-ai-ml. New here? Module 1, step 1 clones it.
+git pull          # inside python-for-ai-ml. New here? Chapter 01, step 1 clones it.
 ```
 
 | Today's script | Reads | Saves |
 |---|---|---|
-| [`stage-1-local/train.py`](stage-1-local/train.py): load, clean, split, train, score | `data/transactions.csv` (5,000 rows, same as Module 1) | `metrics.json`: the scoreboard, used in Module 3 |
+| [`stage-1-local/train.py`](stage-1-local/train.py): load, clean, split, train, score | `data/transactions.csv` (5,000 rows, same as Chapter 01) | `metrics.json`: the scoreboard, used in Chapter 03 |
 
 > `not a git repository` means you're in the wrong folder: `cd python-for-ai-ml` first.
 
@@ -136,7 +131,7 @@ df.groupby("merchant")["is_fraud"].mean()
 | **One column** | `df["amount"]` grabs one column to sum, average or filter. |
 | **groupby** | Group rows by a category, then compute each group: fraud rate per store type. |
 
-Module 1's inspector was about 40 lines of plain Python. The same answers in pandas are four lines; and now you know what those four lines are doing.
+Chapter 01's inspector was about 40 lines of plain Python. The same answers in pandas are four lines; and now you know what those four lines are doing.
 
 > `pd` is just a short nickname for pandas, so we type less.
 
@@ -222,12 +217,12 @@ f1_score(y_test, pred)
 
 ## 05 · Build It: Train a Fraud Model
 
-**One script, the whole pattern.** [`stage-1-local/train.py`](stage-1-local/train.py) does everything from this module in about 40 lines: load, clean, split, train two models, compare them with a do-nothing model, and save the scores.
+**One script, the whole pattern.** [`stage-1-local/train.py`](stage-1-local/train.py) does everything from this chapter in about 40 lines: load, clean, split, train two models, compare them with a do-nothing model, and save the scores.
 
-- Same dataset as Module 1: `data/transactions.csv`, 5,000 rows
-- Saves `metrics.json`: the scores, used in Module 3
+- Same dataset as Chapter 01: `data/transactions.csv`, 5,000 rows
+- Saves `metrics.json`: the scores, used in Chapter 03
 
-Read it top to bottom before you run it. Every line maps to a section of this module.
+Read it top to bottom before you run it. Every line maps to a section of this chapter.
 
 ### Step 1 of 5 · Look before you train
 
@@ -321,7 +316,7 @@ python3 -c "import pandas as pd; print(pd.__version__)"
 | `--input` / `--out` | Which CSV to read and where to save. Both have defaults. |
 | `python3 -c "..."` | Run one line of Python without making a file. Great for a quick look. |
 | `import pandas as pd` | Load pandas under its usual short name, `pd`. |
-| `metrics.json` | The scoreboard. Module 3 sends it to an AI. |
+| `metrics.json` | The scoreboard. Chapter 03 sends it to an AI. |
 | `cat` / `type` | Print a file. `cat` on Mac and Linux, `type` on Windows. |
 
 **Windows · PowerShell:** `py chapter-02-a-model-you-can-trust\stage-1-local\train.py`
@@ -355,19 +350,19 @@ Because only 2.7% of purchases are fraud, saying "not fraud" every time is right
 - ✅ **Hold data back.** Keep 20% as a quiz the model never saw. Same shuffle every time.
 - ✅ **Spot the Desert Forecaster.** On rare events, 97% accuracy can mean zero fraud caught. F1 can't be fooled.
 
-## Before Module 3
+## Before Chapter 03
 
 Look at your scoreboard and ask one question:
 
 **"Could I explain this F1 to my manager in plain English?"**
 
-Most people can't, and that's where projects get stuck. In Module 3, an AI writes that plain-English summary for you, and you track what it costs.
+Most people can't, and that's where projects get stuck. In Chapter 03, an AI writes that plain-English summary for you, and you track what it costs.
 
-**Next · Module 3 of 3: Make it explain itself.** Ask an AI (like Claude) to explain your results, from Python, and know exactly what each request costs. Keep your `metrics.json`. → [Module 3](../chapter-03-make-it-explain-itself/README.md)
+**Next · Chapter 03 of 3: Make it explain itself.** Ask an AI (like Claude) to explain your results, from Python, and know exactly what each request costs. Keep your `metrics.json`. → [Chapter 03](../chapter-03-make-it-explain-itself/README.md)
 
 ---
 
-## Appendix A · Exercises (do these before Module 3)
+## Appendix A · Exercises (do these before Chapter 03)
 
 Everyone: do at least **01** and **08**. It's fine if your change makes F1 worse; that's still learning. Write it down.
 
@@ -382,7 +377,7 @@ Everyone: do at least **01** and **08**. It's fine if your change makes F1 worse
 | 07 | **Print precision and recall** | Use `classification_report`. Which one is weak? |
 | 08 | **Beat 0.381** | Record your best F1 and the change that got it. |
 
-## Appendix B · Glossary: every term from Module 2
+## Appendix B · Glossary: every term from Chapter 02
 
 | Term | Meaning |
 |---|---|

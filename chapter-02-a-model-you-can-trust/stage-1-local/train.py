@@ -1,4 +1,4 @@
-"""Module 2: clean the data, train two models, and score them honestly.
+"""Chapter 02: clean the data, train two models, and score them honestly.
 
 Run from the repo root:
     python3 chapter-02-a-model-you-can-trust/stage-1-local/train.py
@@ -20,7 +20,7 @@ parser.add_argument("--input", default="data/transactions.csv")
 parser.add_argument("--out", default="metrics.json")
 args = parser.parse_args()
 
-# 1. Load (fail loudly, like Module 1)
+# 1. Load (fail loudly, like Chapter 01)
 try:
     df = pd.read_csv(args.input)
 except FileNotFoundError:
@@ -55,7 +55,7 @@ for name, m in models.items():
     }
     print(f"{name:<22} accuracy {scores[name]['accuracy']:.3f}   f1 {scores[name]['f1']:.3f}")
 
-# 5. Save the scoreboard for Module 3
+# 5. Save the scoreboard for Chapter 03
 with open(args.out, "w") as f:
     json.dump({"test_rows": len(X_te), "fraud_in_test": int(y_te.sum()), "models": scores}, f, indent=2)
 print(f"saved -> {args.out}")
