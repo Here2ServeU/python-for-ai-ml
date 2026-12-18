@@ -1,8 +1,19 @@
-# Python for AI-ML: the exact tools and versions this course uses.
+# Python for AI/ML: the exact tools and versions this course uses (Chapter 07 explains this file).
 # Rebuild the box anywhere with:  pip install -r requirements.txt
 # Works on Python 3.11, 3.12, 3.13 and 3.14.
+# Chapters 01-07 need NONE of these: they use plain Python only.
+
+# Data and machine learning (Chapters 08-09, 11-14)
 pandas==3.0.5
 numpy==2.3.5
 scikit-learn==1.9.1
 scipy==1.16.3
+joblib==1.6.0
+
+# Talking to an AI (Chapter 10)
 anthropic==2.8.0
+
+# Serving a model as a web API (Chapters 13-14)
+fastapi==0.168.3
+uvicorn==0.58.0
+httpx==0.29.0

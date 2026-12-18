@@ -1,0 +1,3 @@
+# Keep the dataset byte-for-byte identical on every computer (Windows included),
+# so everyone gets the same data fingerprint and the same model_version.
+data/*.csv text eol=lf

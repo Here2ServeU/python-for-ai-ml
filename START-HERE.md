@@ -1,9 +1,9 @@
 # Start here: set up your computer
 
 **You need no programming background.** This page gets you from a normal computer to ready
-for [Chapter 01](chapter-01-python-that-runs-anywhere). You do it once.
+for [Chapter 01](chapter-01-hello-python/README.md). You do it once.
 
-**Time:** about 10 minutes. **Cost:** nothing.
+**Time:** about 15 minutes. **Cost:** nothing.
 
 Go in order. After each step, compare your screen with **You should see**.
 
@@ -20,6 +20,14 @@ installs everything this course needs: Git, Python and VS Code.
 | Windows | [How to Install Git, Python and Visual Studio Code on Windows](https://www.youtube.com/watch?v=f091sbQSv7I) | about 28 min |
 
 More setup videos: [youtube.com/@BuildWithEmmanuelN](https://www.youtube.com/@BuildWithEmmanuelN).
+
+**What are these three things?**
+
+| Tool | What it is | Everyday comparison |
+|---|---|---|
+| **Python** | The program that reads and runs Python code. | The cook who follows your recipe. |
+| **Git** | A tool that downloads (and tracks changes to) code projects. | A delivery van, with a logbook. |
+| **VS Code** | A free editor for writing code. | A notebook made for recipes. |
 
 ## Your first 10 minutes in a terminal
 
@@ -49,64 +57,77 @@ echo hello
 
 ## 1. Install Python and Git
 
-You need **Python 3.11+**, **Git** and a **terminal**.
+You need **Python 3.11 or newer**, **Git** and a **terminal**. (Skip this if the video already did it.)
 
 | macOS · Terminal | Windows · PowerShell |
 |---|---|
 | `brew install python git` | `winget install Python.Python.3.12` |
 | `brew install --cask visual-studio-code` | `winget install Git.Git` |
+| | `winget install Microsoft.VisualStudioCode` |
+
+Now check:
+
+| macOS · Terminal | Windows · PowerShell |
+|---|---|
 | `python3 --version && git --version` | `py --version; git --version` |
 
-**You should see:** two version numbers. Mac `brew: command not found`? Install Homebrew first
-from [brew.sh](https://brew.sh). Windows `py is not recognized`? Close and reopen PowerShell.
+**You should see:** two version numbers, like `Python 3.12.4` and `git version 2.45.0`.
+
+> **Stuck?** Mac `brew: command not found`? Install Homebrew first from [brew.sh](https://brew.sh).
+> Windows `py is not recognized`? Close and reopen PowerShell.
+
+> **Windows users, one rule for the whole course:** type `py` wherever the course says `python3`.
 
 ## 2. Get the course
 
 ```bash
-git clone https://github.com/Here2ServeU/python-for-ai-ml && cd python-for-ai-ml
+git clone https://github.com/Here2ServeU/python-for-ai-ml
+cd python-for-ai-ml
 ```
 
-## 3. Box it, then rebuild it
-
-**macOS / Linux**
+**You should see:** some "Cloning…" lines. Then your terminal is **inside** the course folder,
+the **repo root**. Run every command in this course from here.
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+pwd          # where am I? It must end in python-for-ai-ml
 ```
 
-**Windows (PowerShell)**
+**Open it in VS Code:** *File → Open Folder…* → choose `python-for-ai-ml`. Then *Terminal → New
+Terminal* gives you a terminal that's already in the right folder.
 
-```powershell
-py -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-```
-
-**You should see:** your prompt now starts with `(.venv)`. That's how you know you're inside the box.
-
-> **Windows tip:** if `Activate.ps1` is blocked, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
-> once, then try again. Use `py` wherever the slides say `python3`.
-
-## 4. Check it works
+## 3. Check it works
 
 ```bash
-python3 -m unittest discover -s tests       # Windows: py -m unittest discover -s tests
+python3 check.py 1         # Windows: py check.py 1
 ```
 
-**You should see:** `OK` at the end.
+**You should see** a few dots, `OK`, and then:
 
-> **About `make`:** each chapter also has `make` shortcuts (Mac, Linux, WSL). They're optional.
-> Every page shows the plain `python3` / `py` command, and that's all you need.
+```
+✅ Chapter 01 passed. Tick it off in PROGRESS.md!
+```
 
-## 5. Start Chapter 01
+(It passes before you've done anything because the course ships with working code. Your job in
+each chapter is to understand it, change it, break it, and fix it.)
 
-Open the [Chapter 01 lesson](chapter-01-python-that-runs-anywhere/README.md). It explains every
-step you just did, then you build your first real script.
+## 4. Start Chapter 01
+
+Open [Chapter 01 · Hello, Python](chapter-01-hello-python/README.md).
+
+**You don't need to install anything else until Chapter 07.** Chapters 01-06 use plain Python.
+In Chapter 07 you'll build your project's "box" (a virtual environment) and install the AI
+tools into it, with every step explained.
+
+---
 
 ## If you get stuck
 
-- `No module named ...` → you're outside the box. Activate `.venv` again.
-- `No such file or directory` → wrong folder. `pwd` must end in `python-for-ai-ml`.
-- Stuck inside a command? Press **Ctrl + C** to cancel, then type the line again.
+| You see | Do this |
+|---|---|
+| `No such file or directory` / `can't open file` | Wrong folder: `cd python-for-ai-ml`, check with `pwd`. |
+| `python3: command not found` on Windows | Use `py`. |
+| `git: command not found` | Git isn't installed: step 1. |
+| `destination path 'python-for-ai-ml' already exists` | You already downloaded it: just `cd python-for-ai-ml`. |
+| Stuck inside a command | Press `Ctrl + C`, then type the line again. |
+
+**Getting the latest version later:** inside `python-for-ai-ml`, run `git pull`.

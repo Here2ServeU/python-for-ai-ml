@@ -1,17 +1,19 @@
 # Old paths (from the videos)
 
-The course moved to chapter folders. The videos show commands like:
+The videos and slides call the original three lessons **Module 1, 2 and 3**, and show commands like:
 
 ```bash
 python3 modules/module-1/scripts/inspect_data.py
 ```
 
-Those still work. Each file here is a small stand-in that runs the chapter's real script:
+Those commands still work. Each file here is a small stand-in that runs the chapter's real script.
 
-| Old path | New path |
-|---|---|
-| `modules/module-1/scripts/inspect_data.py` | `chapter-01-python-that-runs-anywhere/stage-1-local/inspect_data.py` |
-| `modules/module-2/scripts/train.py` | `chapter-02-a-model-you-can-trust/stage-1-local/train.py` |
-| `modules/module-3/scripts/explain.py` | `chapter-03-make-it-explain-itself/stage-1-local/explain.py` |
+| Video / slides | Old path | Now lives in |
+|---|---|---|
+| Module 1 | `modules/module-1/scripts/inspect_data.py` | [Chapter 07 · Files, Errors and the Box](../chapter-07-files-errors-and-the-box) |
+| Module 2 | `modules/module-2/scripts/train.py` | [Chapter 09 · A Model You Can Trust](../chapter-09-a-model-you-can-trust) |
+| Module 3 | `modules/module-3/scripts/explain.py` | [Chapter 10 · Make It Explain Itself](../chapter-10-make-it-explain-itself) |
 
-The lessons themselves now live in each chapter's `README.md`.
+The scripts, data and numbers are unchanged, so every number in the videos still matches.
+New to Python? Start at [Chapter 01](../chapter-01-hello-python) instead: Chapters 01-06 teach
+everything those modules assume you already know.

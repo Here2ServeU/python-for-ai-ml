@@ -5,6 +5,17 @@ on:
   pull_request:
 
 jobs:
+  plain-python:
+    # Chapters 01-07 must work on a brand-new computer with NOTHING installed but Python.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Chapters 01-07 with no packages installed
+        run: for n in 1 2 3 4 5 6 7; do python check.py $n; done
+
   rebuild-and-run:
     strategy:
       fail-fast: false
@@ -21,15 +32,14 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-      - name: Stage 2 · every number the slides promise (all chapters)
-        run: python -m unittest discover -s tests -v
-      - name: The whole course in order, and the old paths from the videos
+      - name: Stage 2 · every chapter's checks
+        run: python check.py all
+      - name: The finished system, and the old paths from the videos
         shell: bash
         run: |
           set -e
-          python chapter-01-python-that-runs-anywhere/stage-1-local/inspect_data.py
-          python chapter-02-a-model-you-can-trust/stage-1-local/train.py
-          python chapter-03-make-it-explain-itself/stage-1-local/explain.py --offline
+          python -m fraudkit ship
+          python chapter-09-a-model-you-can-trust/stage-1-local/train.py
           python modules/module-1/scripts/inspect_data.py
           python modules/module-2/scripts/train.py
           python modules/module-3/scripts/explain.py --offline

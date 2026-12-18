@@ -2,11 +2,16 @@
 .venv/
 venv/
 
-# Outputs the scripts create (rebuild them by running the modules)
+# Files the chapters create (rebuild them by running the chapter again)
 summary.json
+profile.json
 metrics.json
 summary.md
 calls.log
+artifacts/
+tiny_model.joblib
+tiny_model_card.json
+*.joblib
 
 # Secrets: never upload keys
 .env
