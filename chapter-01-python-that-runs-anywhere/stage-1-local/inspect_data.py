@@ -1,4 +1,4 @@
-"""Module 1: inspect the dataset with plain Python (no extra packages).
+"""Chapter 01: inspect the dataset with plain Python (no extra packages).
 
 Loads data/transactions.csv, counts rows, blanks and fraud, and saves a
 summary to summary.json.

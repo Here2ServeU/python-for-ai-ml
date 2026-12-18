@@ -1,4 +1,4 @@
-"""Checks that every module produces the numbers the slides promise.
+"""Checks that every chapter produces the numbers the slides promise.
 
 Run from the repo root:
     python3 -m unittest discover -s tests -v
