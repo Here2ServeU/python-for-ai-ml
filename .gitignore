@@ -2,7 +2,7 @@
 .venv/
 venv/
 
-# Outputs the scripts create (rebuild them by running the modules)
+# Outputs the scripts create (rebuild them by running the chapters)
 summary.json
 metrics.json
 summary.md

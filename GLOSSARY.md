@@ -4,9 +4,9 @@ Every chapter ends with its own glossary, with every term from that chapter in p
 
 | Chapter | Where |
 |---|---|
-| 01 · Python That Runs Anywhere | [Appendix B](chapter-01-python-that-runs-anywhere/README.md#appendix-b--glossary-every-term-from-module-1) |
-| 02 · A Model You Can Trust | [Appendix B](chapter-02-a-model-you-can-trust/README.md#appendix-b--glossary-every-term-from-module-2) |
-| 03 · Make It Explain Itself | [Appendix B](chapter-03-make-it-explain-itself/README.md#appendix-b--glossary-every-term-from-module-3) |
+| 01 · Python That Runs Anywhere | [Appendix B](chapter-01-python-that-runs-anywhere/README.md#appendix-b--glossary-every-term-from-chapter-01) |
+| 02 · A Model You Can Trust | [Appendix B](chapter-02-a-model-you-can-trust/README.md#appendix-b--glossary-every-term-from-chapter-02) |
+| 03 · Make It Explain Itself | [Appendix B](chapter-03-make-it-explain-itself/README.md#appendix-b--glossary-every-term-from-chapter-03) |
 
 ## Course words
 

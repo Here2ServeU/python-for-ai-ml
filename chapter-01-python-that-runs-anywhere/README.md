@@ -2,7 +2,7 @@
 
 **Labels:** Runs free on your laptop · Called **Module 1** in the videos and slides
 
-**Module 1 of 3 · The environment problem** · about 55 minutes · 5 sections + practice
+**Chapter 01 of 3 · The environment problem** · about 55 minutes · 5 sections + practice
 
 > Most Python failures are not code bugs. They are setup problems.
 
@@ -27,11 +27,6 @@ PowerShell there is no `make`; use the `py` commands this page shows. Stage 2 by
 python3 -m unittest discover -s tests -k test_0 -k test_1      # Windows: py -m unittest discover -s tests -k test_0 -k test_1
 ```
 
-Stages 3 and 4 (ship to a real cloud, harden it) start in *Zero to AI/ML Systems Engineering*, Chapter 07.
-
-> **Watching the videos?** They show `python3 modules/module-1/scripts/inspect_data.py`. That still works:
-> it runs this chapter's `stage-1-local/inspect_data.py`.
-
 ---
 
 ## Start here: a story
@@ -40,7 +35,7 @@ Friday, 5 p.m.: the notebook runs. Monday, 9 a.m.: `ModuleNotFoundError`.
 
 **"Nobody touched the code. So what broke?"**
 
-By the end of this module you'll know the answer, and you'll never lose a Monday morning to it again.
+By the end of this chapter you'll know the answer, and you'll never lose a Monday morning to it again.
 
 ---
 
@@ -69,7 +64,7 @@ You can read that out loud and understand it, even if you have never coded. That
 | **Easy to read** | Code looks like plain English, so beginners learn fast and teams can read each other's work. |
 | **Free tools for everything** | Thousands of free **packages** (add-on tools): `pandas` for tables, `scikit-learn` for models, `anthropic` to talk to Claude. |
 | **The language of AI** | Almost every AI course, paper and code example online is written in Python. Learn it once, follow them all. |
-| **Runs anywhere** | Same code on Mac, Windows and Linux, *if* you set it up the right way. That's this module. |
+| **Runs anywhere** | Same code on Mac, Windows and Linux, *if* you set it up the right way. That's this chapter. |
 
 ## The big idea, in one line: make it run anywhere; then make it right
 
@@ -124,7 +119,7 @@ Try it now: open a terminal and type `python3 --version` (Windows: `py --version
 
 ## Before you start (once, about 10 minutes)
 
-**What Module 1 needs:** Python 3.11+ (`python3`, or `py` on Windows) · Git (to download the course files) · a terminal.
+**What Chapter 01 needs:** Python 3.11+ (`python3`, or `py` on Windows) · Git (to download the course files) · a terminal.
 
 **macOS · Terminal**
 
@@ -156,11 +151,11 @@ The last line checks it worked: you should see Python 3.11 or newer, plus a git 
 
 **Official pages:** [python.org/downloads](https://python.org/downloads) · [git-scm.com/downloads](https://git-scm.com/downloads) · [Python tutorial](https://docs.python.org/3/tutorial) · [venv docs](https://docs.python.org/3/library/venv.html)
 
-### One repo for all three modules
+### One repo for all three chapters
 
-Everything this course uses lives here: the data, one script per module, and a README with every command from the slides.
+Everything this course uses lives here: the data, one script per chapter, and a README with every command from the slides.
 
-| Script | Module | Saves |
+| Script | Chapter | Saves |
 |---|---|---|
 | `inspect_data.py` | 1 | `summary.json` |
 | `train.py` | 2 | `metrics.json` |
@@ -343,11 +338,11 @@ def load_rows(path):
 
 ## 05 · Build It: Inspect a Real Dataset
 
-**Do it with plain Python, once.** No extra tools yet; those come in Module 2. Plain Python can load, count and summarize a real dataset. Doing it by hand once makes the shortcuts make sense later.
+**Do it with plain Python, once.** No extra tools yet; those come in Chapter 02. Plain Python can load, count and summarize a real dataset. Doing it by hand once makes the shortcuts make sense later.
 
 - **5,000 card transactions:** `amount`, `merchant`, `hour`, `is_fraud` (1 = fraud, 0 = not)
 - **Some of it is messy:** blank amounts, like real data
-- The same repo and dataset are used for all three modules.
+- The same repo and dataset are used for all three chapters.
 
 > The first three steps are today's phrase: **Box it. Pin it. Rebuild it.**
 
@@ -445,7 +440,7 @@ cat summary.json        # Windows: type summary.json
 |---|---|---|---|
 | transactions | are fraud | fraud rate | accuracy of a model that always says "not fraud" |
 
-When something is rare, **"accuracy" can fool you:** a useless model scores 97%. Module 2 shows a better score.
+When something is rare, **"accuracy" can fool you:** a useless model scores 97%. Chapter 02 shows a better score.
 
 ### Commands explained: every command, piece by piece
 
@@ -500,19 +495,19 @@ Two out of three is great for day one.
 - ✅ **Expect messy files.** Blanks, wrong types, missing files. Check for them before you trust anything.
 - ✅ **Read the numbers.** Only 2.74% is fraud, so "accuracy" can fool you. Remember 97.3%.
 
-## Before Module 2
+## Before Chapter 02
 
 Look at your `summary.json` and ask one question:
 
 **"If only 2.7% is fraud, what does a useless model score?"**
 
-The answer is 97.3%, and most people would trust it. Module 2 shows a score that can't be fooled by a model that never says yes.
+The answer is 97.3%, and most people would trust it. Chapter 02 shows a score that can't be fooled by a model that never says yes.
 
-**Next · Module 2 of 3: Data to a model.** Load the same data with pandas, clean it, and teach the computer to spot fraud. Then test it fairly. Keep your `summary.json`; we start right there. → [Module 2](../chapter-02-a-model-you-can-trust/README.md)
+**Next · Chapter 02 of 3: Data to a model.** Load the same data with pandas, clean it, and teach the computer to spot fraud. Then test it fairly. Keep your `summary.json`; we start right there. → [Chapter 02](../chapter-02-a-model-you-can-trust/README.md)
 
 ---
 
-## Appendix A · Exercises (do these before Module 2)
+## Appendix A · Exercises (do these before Chapter 02)
 
 Everyone: do at least **01** and **08**. The rest are bonus.
 
@@ -529,7 +524,7 @@ Everyone: do at least **01** and **08**. The rest are bonus.
 
 Stuck on an exercise? Post the exact error message. Copying the error is a skill, too.
 
-## Appendix B · Glossary: every term from Module 1
+## Appendix B · Glossary: every term from Chapter 01
 
 | Term | Meaning |
 |---|---|
